@@ -14,6 +14,7 @@
 [data-key="description"]{min-width:255px;max-width:330px;color:var(--ink)}
 .backup-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.backup-feedback{font-size:.84rem;color:var(--muted)}
 .admission-plan{margin:0 0 16px}.admission-plan h2{font-size:1.55rem;margin:0 0 9px}.plan-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.plan-dates button{display:grid;gap:3px;align-content:start;text-align:left;padding:9px 12px}.plan-dates time{color:#2943a3;font-size:.81rem;font-weight:650}.plan-dates span{color:var(--muted);font-size:.82rem}.detail-plan{margin:15px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.detail-plan h3{margin:0 0 8px;font-size:1.05rem}.detail-plan dl{margin:0;grid-template-columns:minmax(83px,115px) 1fr}.admission-plan .faq{margin-top:8px}@media(max-width:780px){.plan-dates{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.plan-dates{grid-template-columns:1fr}}
+.easy-plan{margin:0 0 16px}.easy-plan h2{font-size:1.55rem;margin:0 0 6px}.easy-plan>p{margin:0 0 8px;color:var(--muted)}.easy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.easy-card{display:grid;align-content:start;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}.easy-card p{margin:0;font-size:.86rem}.easy-card button{padding:0;border:0;text-align:left;background:transparent;font-weight:700}.easy-card a{justify-self:start;margin-top:3px;font-size:.85rem}@media(max-width:550px){.easy-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -22,6 +23,11 @@
 <button id="tab-maastricht" type="button" role="tab" aria-selected="false" aria-controls="maastricht-panel" tabindex="-1">Maastricht</button>
 </nav><section id="catalog-panel" role="tabpanel" aria-labelledby="tab-catalog">
 <header><div><p class="label">Набор 2027 · обновлено 2 декабря 2026</p><h1>Магистратура</h1></div><p class="intro">Программы и стипендии для профиля в менеджменте, коммуникациях, образовании и аналитике.</p></header>
+<section class="easy-plan" id="easy-apply" aria-labelledby="easy-heading" hidden>
+<h2 id="easy-heading">С чего начать</h2>
+<p>Программы с открытым приёмом и коротким первым шагом. Перед отправкой сверяй пакет и бюджет в карточке.</p>
+<div class="easy-grid" id="easy-grid"></div>
+</section>
 <section class="admission-plan" id="admission-plan" aria-labelledby="plan-heading">
 <h2 id="plan-heading">Ближайшие сроки</h2>
 <div class="plan-dates" id="plan-dates"></div>
@@ -1393,7 +1399,12 @@
       "timeline": "1 декабря – 1 марта — Call Two; Call Three 1 апреля – 1 июня ограничен гражданами ЕС и non-EU с проживанием в Италии. Отдельно следить за региональным конкурсом 2027/28.",
       "documents": "Бакалаврский диплом и выписка, английский B2, ID, подтверждение содержания профильных курсов по запросу. Начни готовить справки о доходах, составе семьи и имуществе для региональной помощи, перевод и легализацию заказывай по новому call.",
       "nextStep": "Marketing/management оценивают как возможный эквивалент Communication. Excellence рассматривает заявку автоматически, второй раунд для неё исключительный; не закладывай её как гарантированный источник."
-    }
+    },
+    "easy": [
+      "Коммуникации · до 1 марта",
+      "Подготовь диплом, выписку, английский B2 и описания профильных предметов. До оплаты проверь, признаёт ли Padua маркетинговый диплом эквивалентом Communication.",
+      "https://apply.unipd.it/"
+    ]
   },
   {
     "id": "sse",
@@ -2660,10 +2671,10 @@
     "date": "2027-02-15",
     "dateLabel": "15 фев 2027",
     "status": "open",
-    "coverage": "unknown",
+    "coverage": "partial",
     "fitCode": "conditional",
     "priority": 16,
-    "funding": "Полная стипендия для этой программы не подтверждена.",
+    "funding": "MMC Excellence Scholarship: 50% или 100% платы за обучение, без выплаты на жизнь. Отдельная подача 1–31 мая.",
     "fit": "Бакалавриат любой специальности и минимум год подтверждённой работы. GRE/GMAT не нужны.",
     "description": "Профессиональная магистратура по современным медиа и маркетинговым коммуникациям с индустриальными форматами и выбором прикладных курсов.",
     "note": "Стажировки не засчитывают как требуемый рабочий опыт. Заявочный сбор S$50.",
@@ -2671,13 +2682,22 @@
       [
         "Программа и условия",
         "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-media-and-communication"
+      ],
+      [
+        "Правила MMC Excellence Scholarship",
+        "https://www.ntu.edu.sg/media/docs/librariesprovider143/pg/mmc-excellence-scholarship96ada1416fb5492481eea130bc871657.pdf"
       ]
     ],
     "plan": {
-      "timeline": "15 февраля — заявка и все документы на августовский intake; внести S$50 по инструкции.",
-      "documents": "Диплом, выписка, результат английского, CV и подтверждение от работодателя с датами и ролью, паспорт и требуемые приложением материалы.",
+      "timeline": "15 февраля — заявка и все документы на августовский intake; внести S$50 по инструкции. Конкурс MMC Excellence Scholarship — 1–31 мая, результаты к июлю.",
+      "documents": "Диплом, выписка, результат английского, CV и подтверждение от работодателя с датами и ролью, паспорт и требуемые приложением материалы. Для стипендии: CV, академическая выписка, академическая рекомендация и рекомендация работодателя, личное эссе на одну страницу.",
       "nextStep": "Требуется минимум год подтверждённого опыта, стажировки не засчитываются. Подготовь справку о штатной работе с обязанностями; GMAT/GRE в требованиях программы нет."
-    }
+    },
+    "easy": [
+      "Медиа · до 15 февраля",
+      "Нужна справка минимум о годе работы, стажировки не засчитываются. Подготовь диплом, выписку и IELTS Academic. На стипендию подаются отдельно в мае.",
+      "https://www.ntu.edu.sg/wkwsci/admissions/graduate-programmes/master-of-media-and-communication"
+    ]
   },
   {
     "id": "nyuad-mfa",
@@ -3600,17 +3620,30 @@
       [
         "VUW Postgraduate International Scholarship",
         "https://www.wgtn.ac.nz/scholarships/current/vuw-postgraduate-international-scholarship"
+      ],
+      [
+        "Как подать заявку",
+        "https://www.wgtn.ac.nz/international/applying/how-to-apply"
+      ],
+      [
+        "Правила подачи без сбора",
+        "https://www.wgtn.ac.nz/international/study-options/postgraduate/options"
       ]
     ],
     "description": "Прикладная коммуникация и исследования медиа. Можно развивать навыки публичных коммуникаций и пройти практику.",
     "plan": {
       "timeline": "7 декабря 2026 — международная заявка на 22 февраля; 4 мая 2027 — на 5 июля. NZ$10 000 учитывают автоматически при соответствии правилам.",
-      "documents": "Диплом, приложение с переводом, доказательство английского. Для оценки эквивалента полезны описание программы бакалавриата и CV с релевантными кампаниями. Отдельная форма NZ$10 000 не нужна.",
+      "documents": "Заверенные копии диплома и приложения и заверенные переводы, доказательство английского. Для оценки эквивалента полезны описание программы бакалавриата и CV с релевантными кампаниями. Отдельная форма NZ$10 000 не нужна.",
       "nextStep": "Ориентир вуза — профильный бакалавриат со средним B или эквивалент. Запросить оценку релевантности маркетинга и посчитать бюджет: при цене NZ$60 900 и скидке NZ$10 000 остаётся около NZ$50 900 за обучение, плюс сборы и жизнь. Если февраль не подходит, рабочий срок — 4 мая."
     },
     "upcoming": [
       "7 дек",
       "Февральский старт. Для июля открыт отдельный срок до 4 мая."
+    ],
+    "easy": [
+      "Без сбора · коммуникации",
+      "До 7 декабря на февраль или до 4 мая на июль. Подготовь заверенные копии диплома и приложения, заверенные переводы и подтверждение английского.",
+      "https://www.wgtn.ac.nz/international/applying/how-to-apply"
     ]
   },
   {
@@ -3685,7 +3718,12 @@
       "timeline": "Заявки иностранцев рассматривают круглый год. На июль доступен маршрут 180 points. К 5 июля — завершение международного зачисления, а не срок первичной заявки.",
       "documents": "Диплом, выписка, английский, документы для оценки эквивалента. Для Vice-Chancellor’s International Excellence Scholarship — отдельное заявление по форме и подтверждение, что отвечаешь текущим правилам.",
       "nextStep": "Подать за несколько месяцев до начала для оффера и визы. Рассчитать остаток после конкурсной скидки до NZ$15 000."
-    }
+    },
+    "easy": [
+      "Онлайн-заявка круглый год",
+      "Выбери июльский набор на 180 points. Подготовь диплом, выписку с переводом и подтверждение английского. Стипендиальный раздел откроется после заявки.",
+      "https://www.waikato.ac.nz/study/apply/international/"
+    ]
   }
 ]
 </script>
@@ -3783,6 +3821,12 @@ function render(){
  $('empty').hidden=rows.length>0;
  const upcoming=data.filter(d=>d.upcoming&&active(d)).sort((a,b)=>a.date.localeCompare(b.date)||(saved.has(b.id)-saved.has(a.id)));
  $('plan-heading').hidden=upcoming.length===0;
+ const easy=data.filter(d=>d.easy&&active(d)&&d.status==='open');
+ $('easy-apply').hidden=easy.length===0;
+ $('easy-grid').innerHTML=easy.map(d=>{
+   const [label,step,url]=d.easy;
+   return '<article class="easy-card"><span class="label">'+escape(label)+'</span><button type="button" class="title" data-detail="'+d.id+'">'+escape(d.name)+'</button><p>'+escape(step)+'</p>'+link(['Перейти к подаче',url])+'</article>';
+ }).join('');
  $('plan-dates').innerHTML=upcoming.map(d=>'<button type="button" data-detail="'+d.id+'"><time>'+escape(d.upcoming[0])+'</time><strong>'+escape(d.name)+'</strong><span>'+escape(d.upcoming[1])+'</span></button>').join('');
 
  $('sort').value=key in sortOptions?key:'';
@@ -3800,10 +3844,12 @@ function openDetail(id) {
  $('detail-body').innerHTML='<p class="label">'+escape(d.scheme)+'</p><h2 id="detail-title">'+escape(d.name)+'</h2><div class="detail-actions">'+markers(d)+archiveButton(d)+'</div>'+overview+plan+'<ul>'+d.links.map(l=>'<li>'+link(l)+'</li>').join('')+'</ul>';
  $('detail').showModal();
 }
-$('plan-dates').onclick=event=>{
+function openPlanCard(event) {
  const id=event.target.closest('[data-detail]')?.dataset.detail;
  if(id)openDetail(id);
-};
+}
+$('plan-dates').onclick=openPlanCard;
+$('easy-grid').onclick=openPlanCard;
 $('close').onclick=()=>$('detail').close();
 $('detail').onclick=e=>{if(e.target===$('detail')){const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()}};
 $('quick').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;$('status').value='';render();$('quick').querySelector('[data-view="'+view+'"]').focus()};
@@ -3870,7 +3916,7 @@ function setPage(name) {
 function syncPage() {
   const hash = location.hash.slice(1);
   setPage(hash === 'maastricht' || hash.startsWith('mu-') ? 'maastricht' : 'catalog');
-  const section = hash.startsWith('mu-') ? $(hash) : null;
+  const section = hash.startsWith('mu-') || hash==='easy-apply' ? $(hash) : null;
   if (section) {
     if (section.tagName === 'DETAILS') section.open = true;
     section.scrollIntoView({block:'start'});
